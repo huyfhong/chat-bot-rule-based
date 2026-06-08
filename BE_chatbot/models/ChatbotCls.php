@@ -4,16 +4,29 @@ class Chatbot {
 
     public function getResponse($userMessage) {
         if (!file_exists($this->dataFile)) {
-            return "Lỗi: Không tìm thấy file dữ liệu.";
+            return "Lỗi: Không tìm thấy file dữ liệu tại " . $this->dataFile;
         }
         
-        $rules = json_decode(file_get_contents($this->dataFile), true);
-        $userMessage = mb_strtolower($userMessage);
+        $jsonContent = file_get_contents($this->dataFile);
+        $rules = json_decode($jsonContent, true);
+        
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            return "Lỗi: File dữ liệu không hợp lệ.";
+        }
+
+        $userMessage = function_exists('mb_strtolower') ? mb_strtolower($userMessage, 'UTF-8') : strtolower($userMessage);
 
         foreach ($rules as $rule){
             foreach ($rule['keywords'] as $keyword) {
-                if (strpos($userMessage, mb_strtolower($keyword, 'UTF-8')) !== false) {
-                    return $rule['response'];
+                $loweredKeyword = function_exists('mb_strtolower') ? mb_strtolower($keyword, 'UTF-8') : strtolower($keyword);
+                if (function_exists('mb_strpos')) {
+                    if (mb_strpos($userMessage, $loweredKeyword) !== false) {
+                        return $rule['response'];
+                    }
+                } else {
+                    if (strpos($userMessage, $loweredKeyword) !== false) {
+                        return $rule['response'];
+                    }
                 }
             }
         }
