@@ -1,0 +1,14 @@
+[
+    {
+         "keywords": ["chào", "hi", "hello"],
+         "response": "Xin chào! Tôi là trợ lý ảo TNC. Tôi có thể giúp gì cho bạn?"
+    },
+    {
+        "keywords": ["địa chỉ", "nơi ở"],
+        "response": "Chúng tôi có nhiều địa chỉ khác nhau. Bạn đang tìm địa chỉ nào?"
+    },
+    {
+        "keywords": ["sản phẩm", "hàng hóa"],
+        "response": "Chúng tôi cung cấp nhiều loại sản phẩm. Bạn đang quan tâm đến sản phẩm nào?"
+    }
+]
