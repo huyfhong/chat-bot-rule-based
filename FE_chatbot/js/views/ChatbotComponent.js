@@ -1,8 +1,34 @@
+const suggestedQuestions = [
+    "Chào chatbot",
+    "Địa chỉ của shop ở đâu?",
+    "Shop có những sản phẩm gì?",
+    "Giờ làm việc"
+];
+
+const renderSuggestions = () => {
+    const suggestionsDiv = document.getElementById('suggestions');
+    if (!suggestionsDiv) return;
+
+    suggestionsDiv.innerHTML = '';
+    suggestedQuestions.forEach(question => {
+        const btn = document.createElement('button');
+        btn.className = 'suggestion-btn';
+        btn.innerText = question;
+        btn.onclick = () => sendChatMessage(question);
+        suggestionsDiv.appendChild(btn);
+    });
+};
+
 const sendChatMessage = async (message) => {
+    // Ẩn gợi ý sau khi người dùng đã bắt đầu chat hoặc chọn một gợi ý
+    const suggestionsDiv = document.getElementById('suggestions');
+    if (suggestionsDiv) {
+        suggestionsDiv.style.display = 'none';
+    }
+
     renderMessage(message, 'user');
 
     // Tự động xác định URL API
-    // Nếu đang chạy bằng Live Server (5500) hoặc IP khác localhost, cần gọi Full URL tới Apache
     let apiUrl = '../BE_chatbot/api/chatbot.php';
     
     if (window.location.port !== '' && window.location.port !== '80') {
@@ -33,3 +59,8 @@ const sendChatMessage = async (message) => {
         renderMessage('Lỗi kết nối máy chủ. Vui lòng đảm bảo Apache đã bật và URL chính xác.', 'bot');
     }
 };
+
+// Khởi tạo gợi ý khi trang web tải xong
+document.addEventListener('DOMContentLoaded', () => {
+    renderSuggestions();
+});

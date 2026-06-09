@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="FE_chatbot/css/chat_bot.css">
+    <title>Chatbot Rule TNC</title>
+</head>
+<body>
+<!-- Bong bóng chat -->
+<div id="chat-bubble" onclick="toggleChat()">
+    <img src="https://media.vietteltelecom.vn/upload/ckfinder/files/icon%20chatbot.png" alt="Chatbot Icon">
+    <svg viewBox="0 0 24 24" style="display:none;"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+</div>
+
+<!-- Khung chat -->
+<div id="chat-container">
+    <div class="chat-header">
+        <img src="https://media.vietteltelecom.vn/upload/ckfinder/files/icon%20chatbot.png" alt="Chatbot avatar" class="header-avatar">
+        <span class="header-title">Trợ lý ảo SME</span>
+        <span class="close-btn" onclick="toggleChat()">&times;</span>
+    </div>
+    <div id="messages">
+        <div class="message-row bot-row">
+            <img src="https://media.vietteltelecom.vn/upload/ckfinder/files/icon%20chatbot.png" class="bot-avatar" alt="Avatar">
+            <div class="message bot">Xin chào! Tôi là trợ lý ảo. Bạn cần giúp gì?</div>
+        </div>
+    </div>
+    <div id="suggestions">
+        <!-- Các câu hỏi gợi ý sẽ được chèn vào đây bằng JS -->
+    </div>
+    <div class="input-area">
+        <button class="menu-btn btn border-0" title="Danh mục gợi ý" onclick="toggleSuggestions()">
+            <i class="fa-solid fa-list"></i>
+        </button>
+        <input type="text" id="user-input" placeholder="Nhập tin nhắn..." onkeypress="if(event.key === 'Enter') handleSend()">
+        <button class="btn border-0 btn black" onclick="handleSend()"><i class="fa-regular fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script src="FE_chatbot/js/views/ChatbotComponent.js"></script>
+<script>
+    function toggleChat() {
+        const chatContainer = document.getElementById('chat-container');
+        if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
+            chatContainer.style.display = 'flex';
+        } else {
+            chatContainer.style.display = 'none';
+        }
+    }
+
+    function toggleSuggestions() {
+        const suggestionsDiv = document.getElementById('suggestions');
+        if (suggestionsDiv.style.display === 'none') {
+            suggestionsDiv.style.display = 'flex';
+        } else {
+            suggestionsDiv.style.display = 'none';
+        }
+    }
+
+    function renderMessage(message, sender) {
+        const messagesDiv = document.getElementById('messages');
+        
+        // Tạo container cho dòng tin nhắn
+        const row = document.createElement('div');
+        row.classList.add('message-row', sender === 'bot' ? 'bot-row' : 'user-row');
+
+        // Nếu là bot, thêm avatar
+        if (sender === 'bot') {
+            const avatar = document.createElement('img');
+            avatar.src = 'https://media.vietteltelecom.vn/upload/ckfinder/files/icon%20chatbot.png';
+            avatar.classList.add('bot-avatar');
+            avatar.alt = 'Avatar';
+            row.appendChild(avatar);
+        }
+
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message', sender);
+        msgDiv.innerText = message;
+        row.appendChild(msgDiv);
+
+        messagesDiv.appendChild(row);
+        
+        // Tự động cuộn xuống cuối
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function handleSend() {
+        const input = document.getElementById('user-input');
+        const message = input.value.trim();
+        if (message) {
+            sendChatMessage(message);
+            input.value = '';
+        }
+    }
+</script>
+</body>
+</html>

@@ -10,5 +10,9 @@
     {
         "keywords": ["sản phẩm", "hàng hóa"],
         "response": "Chúng tôi cung cấp nhiều loại sản phẩm. Bạn đang quan tâm đến sản phẩm nào?"
+    },
+    {
+        "keywords": ["giờ", "làm việc", "mở cửa"],
+        "response": "Cửa hàng mở cửa từ 8:00 đến 21:00 tất cả các ngày trong tuần."
     }
 ]
