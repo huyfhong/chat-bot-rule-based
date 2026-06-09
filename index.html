@@ -40,62 +40,7 @@
         <button class="btn border-0 btn black" onclick="handleSend()"><i class="fa-regular fa-paper-plane"></i></button>
     </div>
 </div>
-
 <script src="FE_chatbot/js/views/ChatbotComponent.js"></script>
-<script>
-    function toggleChat() {
-        const chatContainer = document.getElementById('chat-container');
-        if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
-            chatContainer.style.display = 'flex';
-        } else {
-            chatContainer.style.display = 'none';
-        }
-    }
-
-    function toggleSuggestions() {
-        const suggestionsDiv = document.getElementById('suggestions');
-        if (suggestionsDiv.style.display === 'none') {
-            suggestionsDiv.style.display = 'flex';
-        } else {
-            suggestionsDiv.style.display = 'none';
-        }
-    }
-
-    function renderMessage(message, sender) {
-        const messagesDiv = document.getElementById('messages');
-        
-        // Tạo container cho dòng tin nhắn
-        const row = document.createElement('div');
-        row.classList.add('message-row', sender === 'bot' ? 'bot-row' : 'user-row');
-
-        // Nếu là bot, thêm avatar
-        if (sender === 'bot') {
-            const avatar = document.createElement('img');
-            avatar.src = 'https://media.vietteltelecom.vn/upload/ckfinder/files/icon%20chatbot.png';
-            avatar.classList.add('bot-avatar');
-            avatar.alt = 'Avatar';
-            row.appendChild(avatar);
-        }
-
-        const msgDiv = document.createElement('div');
-        msgDiv.classList.add('message', sender);
-        msgDiv.innerText = message;
-        row.appendChild(msgDiv);
-
-        messagesDiv.appendChild(row);
-        
-        // Tự động cuộn xuống cuối
-        messagesDiv.scrollTop = messagesDiv.scrollHeight;
-    }
-
-    function handleSend() {
-        const input = document.getElementById('user-input');
-        const message = input.value.trim();
-        if (message) {
-            sendChatMessage(message);
-            input.value = '';
-        }
-    }
-</script>
+<script src="FE_chatbot/js/views/chat_logic.js"></script>
 </body>
 </html>
